@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aware Acoustics — Direction 03 · Noise Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;450&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#071525; --navy:#0B1F3A; --slate:#52606D;
+  --paper:#F7F6F2; --grey:#D9D9D4; --red:#C91D32;
+  --pad:clamp(20px,8vw,150px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--deep);color:var(--grey);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:300;font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:44px}
+.m{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.dim{color:#4a5766}
+.mid{color:#7b8794}
+.hi{color:var(--paper)}
+.num{font-variant-numeric:tabular-nums}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px var(--pad) 0}
+.mark{color:var(--paper);font-size:17px;font-weight:400;letter-spacing:.02em}
+.mark span{color:#4a5766}
+.navlist{display:flex;gap:26px}
+.navlist a{color:#7b8794;text-decoration:none}
+.navlist a:hover{color:var(--paper);border-bottom:1px solid var(--red);padding-bottom:2px}
+@media(max-width:800px){.navlist a:nth-child(-n+2){display:none}}
+
+/* hero — deliberately empty */
+.hero{position:relative;min-height:calc(100vh - 70px);display:flex;align-items:center;padding:0 var(--pad)}
+.hero h1{max-width:19ch;color:var(--paper);font-weight:300;font-size:clamp(26px,3.2vw,44px);line-height:1.25;letter-spacing:-.015em}
+.corner{position:absolute;padding:0 var(--pad);left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.corner.bot{bottom:38px}
+.readout{display:grid;gap:5px}
+.readout div{display:grid;grid-template-columns:96px 1fr;gap:14px}
+
+/* long intervals */
+.gap{height:min(58vh,420px)}
+.gapS{height:min(30vh,230px)}
+
+.sec{padding:0 var(--pad)}
+.eyebrow{margin-bottom:30px;color:#4a5766}
+h2{color:var(--paper);font-weight:300;font-size:clamp(24px,2.9vw,38px);line-height:1.25;letter-spacing:-.015em;max-width:22ch}
+.body{max-width:56ch;margin-top:22px}
+
+/* the single loud measurement */
+.reading{padding:0 var(--pad)}
+.reading .v{color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:clamp(13px,1.5vw,17px);letter-spacing:.06em;margin-bottom:34px}
+.reading .v u{text-decoration:none;color:var(--red)}
+.reading .q{color:var(--paper);font-weight:300;font-size:clamp(26px,3.4vw,46px);line-height:1.18;letter-spacing:-.02em;max-width:16ch}
+
+/* tabular register */
+.tab{padding:0 var(--pad)}
+.tab .hd,.tab .rw{display:grid;grid-template-columns:2.4fr 1.2fr 1fr .8fr .8fr;gap:18px;padding:14px 0;align-items:baseline}
+.tab .hd{border-bottom:1px solid #1c2c40;color:#4a5766}
+.tab .rw{border-bottom:1px solid #101f31}
+.tab .rw:hover{border-bottom-color:var(--red)}
+.tab .rw .p{color:var(--paper);font-weight:300;font-size:17px}
+.tab .rw span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7b8794;letter-spacing:.04em}
+@media(max-width:860px){
+  .tab .hd{display:none}
+  .tab .rw{grid-template-columns:1fr 1fr;gap:6px 16px;padding:16px 0}
+  .tab .rw .p{grid-column:1/3;margin-bottom:4px}
+}
+
+/* rare image */
+.img{position:relative;height:min(92vh,760px);overflow:hidden;background:#0c1a2a}
+.img i{position:absolute;inset:0;display:block}
+.img .b{background:linear-gradient(168deg,#132539 0%,#08131f 44%,#1a2c3f 100%)}
+.img .arch{background:
+  linear-gradient(to right,transparent 0 8%,rgba(150,175,200,.09) 8% 9.2%,transparent 9.2% 20%,rgba(150,175,200,.07) 20% 21.2%,transparent 21.2% 32%,rgba(150,175,200,.05) 32% 33.2%,transparent 33.2% 66%,rgba(150,175,200,.05) 66% 67.2%,transparent 67.2% 78%,rgba(150,175,200,.08) 78% 79.2%,transparent 79.2% 90%,rgba(150,175,200,.1) 90% 91.2%,transparent 91.2%),
+  radial-gradient(ellipse 44% 30% at 50% 78%,rgba(190,210,230,.16),transparent 72%)}
+.img .n{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+.img .cap{position:absolute;left:var(--pad);bottom:26px;z-index:2;color:#7b8794}
+
+/* inverted exhale */
+.inv{background:var(--paper);color:var(--navy);padding:clamp(80px,14vh,180px) var(--pad)}
+.inv h2{color:var(--navy);max-width:24ch}
+.inv .eyebrow{color:var(--slate)}
+.inv .body{color:#334455}
+.inv .cta{display:inline-block;margin-top:38px;color:var(--navy);text-decoration:none;font-size:17px;border-bottom:1px solid var(--red);padding-bottom:4px}
+
+footer{padding:0 var(--pad);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#4a5766}
+
+/* fixed instrument strip */
+.strip{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--deep);border-top:1px solid #1c2c40;
+  padding:10px var(--pad);display:flex;justify-content:space-between;gap:16px;color:#7b8794}
+.strip .l{display:flex;gap:26px}
+@media(max-width:700px){.strip .l span:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="mark">Aware <span>Acoustics</span></div>
+  <div class="navlist m"><a href="#">Capability</a><a href="#">Projects</a><a href="#">Practice</a><a href="#">Contact</a></div>
+</nav>
+
+<section class="hero">
+  <h1>We measure what a building does when no one is listening.</h1>
+  <div class="corner bot">
+    <div class="readout m dim">
+      <div><span>Location</span><span class="mid num">12.9716°N 77.5946°E</span></div>
+      <div><span>Practice</span><span class="mid">Bengaluru · est. 2011</span></div>
+      <div><span>Ambient</span><span class="hi num">NR 18</span></div>
+    </div>
+    <div class="m dim num">00.0 / 100</div>
+  </div>
+</section>
+
+<div class="gap"></div>
+
+<section class="sec">
+  <div class="eyebrow m">01 — Position</div>
+  <h2>An independent consultancy for acoustics, vibration, lighting and audiovisual design.</h2>
+  <p class="body">We are appointed by architects, developers and institutions to set performance conditions at concept stage, hold them through documentation, and verify them on site. We supply nothing and represent no manufacturer.</p>
+</section>
+
+<div class="gap"></div>
+
+<section class="reading">
+  <div class="v">Measured ambient · empty auditorium · 02:14 — <u>NR 18</u></div>
+  <div class="q">Quiet is a specification, not an absence.</div>
+</section>
+
+<div class="gap"></div>
+
+<section class="img">
+  <i class="b"></i><i class="arch"></i><i class="n"></i>
+  <div class="cap m">Auditorium, pre-handover measurement · 1,200 seats · Bengaluru</div>
+</section>
+
+<div class="gapS"></div>
+
+<section class="tab">
+  <div class="eyebrow m">02 — Selected record</div>
+  <div class="hd m">
+    <span>Project</span><span>Sector</span><span>Scope</span><span>Target</span><span>Measured</span>
+  </div>
+  <div class="rw"><div class="p">Recital hall, Jayanagar</div><span>Arts &amp; culture</span><span>Acoustics · AV</span><span class="num">NR 25</span><span class="num hi">NR 22</span></div>
+  <div class="rw"><div class="p">Research campus, Phase II</div><span>Education</span><span>Acoustics · Lighting</span><span class="num">RT 0.6 s</span><span class="num hi">RT 0.58 s</span></div>
+  <div class="rw"><div class="p">Metro-adjacent tower</div><span>Commercial</span><span>Vibration</span><span class="num">VDV 0.4</span><span class="num hi">VDV 0.31</span></div>
+  <div class="rw"><div class="p">Diagnostic centre, MRI suite</div><span>Healthcare</span><span>Noise · Vibration</span><span class="num">NR 30</span><span class="num hi">NR 27</span></div>
+  <div class="rw"><div class="p">Broadcast studio fit-out</div><span>Media</span><span>Acoustics · AV</span><span class="num">NC 20</span><span class="num hi">NC 18</span></div>
+</section>
+
+<div class="gap"></div>
+
+<section class="inv">
+  <div class="eyebrow m">03 — Appointment</div>
+  <h2>The earlier we are in the drawing set, the less it costs to be right.</h2>
+  <p class="body">Most acoustic problems are settled at concept stage, in decisions about volume, adjacency and structure. By fit-out, the options are expensive. Send us a plan and a programme.</p>
+  <a class="cta" href="#">Start a conversation</a>
+</section>
+
+<div class="gapS"></div>
+
+<footer class="m">
+  <span>Aware Acoustics · Bengaluru, India</span>
+  <span>Direction 03 — Noise Floor</span>
+</footer>
+
+<div class="strip m">
+  <div class="l">
+    <span>Section 02 / 05 · Selected record</span>
+    <span class="dim">Target NR 25 · Measured NR 22</span>
+  </div>
+  <span class="num">Pos 34.8 ↓</span>
+</div>
+</body>
+</html>
