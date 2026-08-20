@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aware Acoustics — Direction 02 · Mineral / Material</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stone:#c8c0b2;
+  --stone-light:#d6d0c6;
+  --stone-dark:#b5ad9f;
+  --taupe:#9e9486;
+  --fibre:#e2dbd0;
+  --fibre-dark:#cdc5b7;
+  --earth:#6b6258;
+  --earth-dark:#4a4239;
+  --graphite:#38342e;
+  --graphite-dark:#2a2823;
+  --navy:#0d1721;
+  --clay:#a89b8c;
+  --dust:#d0c8ba;
+  --ink:#1a1a18;
+  --slate:#6b6358;
+  --red:#A63A32;
+  --red-dark:#8F302C;
+  --red-bright:#BF463D;
+  --pad:clamp(22px,5.5vw,88px);
+  --serif:'Newsreader',Georgia,serif;
+  --line:rgba(26,26,24,.16);
+  --line-light:rgba(255,255,255,.14);
+}
+
+/* ── reset ── */
+*{box-sizing:border-box;margin:0;padding:0}
+*{font-style:normal}
+html{scroll-behavior:smooth}
+body{background:var(--fibre);color:var(--ink);font-family:var(--serif);font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%}
+.wrap{padding:0 var(--pad)}
+.mono{font-family:var(--serif);font-size:12px;letter-spacing:.045em;font-weight:300}
+.eyebrow{font-family:var(--serif);font-size:12px;color:var(--slate);letter-spacing:.055em;font-weight:400}
+
+/* ── SVG noise filter (shared) ── */
+.noise-filter{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ════════════════════════════════
+   1. NAV
+   ════════════════════════════════ */
+nav{position:absolute;z-index:100;top:0;left:0;right:0;padding:28px var(--pad);display:flex;justify-content:space-between;align-items:center;color:#fff}
+.brand{font-family:var(--serif);font-size:23px;font-weight:400;letter-spacing:-.01em;text-decoration:none}
+.brand span{opacity:.62}
+.navlinks{display:flex;gap:30px;font-family:var(--serif);font-size:16px;align-items:center}
+.navlinks a{text-decoration:none;opacity:.84}
+.navlinks a:hover{opacity:1}
+.navlinks .dir-wrap{position:relative}
+.navlinks .dir-wrap>a{cursor:pointer}
+.dir-drop{display:none;position:absolute;top:calc(100% + 10px);right:-20px;background:rgba(42,40,35,.96);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);padding:10px 0;min-width:240px;z-index:200}
+.dir-wrap:hover .dir-drop{display:block}
+.dir-drop a{display:block;padding:8px 22px;font-size:14px;opacity:.76;white-space:nowrap}
+.dir-drop a:hover{opacity:1;background:rgba(255,255,255,.06)}
+.dir-drop a.current{opacity:1;color:var(--red-bright)}
+.compact-toggle{display:flex;gap:12px;padding:10px 22px 6px;border-top:1px solid rgba(255,255,255,.1);margin-top:4px;font-size:12px;letter-spacing:.04em}
+.compact-toggle a{opacity:.6;padding:2px 4px}
+.compact-toggle a:hover{opacity:1}
+.compact-toggle a.current{opacity:1;color:var(--red-bright);border-bottom:1px solid var(--red-bright)}
+
+@media(max-width:900px){
+  .navlinks a:not(.dir-wrap a):not(:last-child){display:none}
+  .dir-drop{right:0}
+}
+
+/* ════════════════════════════════
+   2. HERO — monumental material moment
+   ════════════════════════════════ */
+.hero{min-height:92vh;position:relative;overflow:hidden;color:#fff}
+
+/* layered material surface */
+.hero::before{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(103deg,#8f7f6b 0%,#c3b39c 28%,#9c8b76 52%,#6f6153 78%,#4a4239 100%)}
+.hero-fibre{position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(84deg,rgba(255,255,255,.14) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(84deg,rgba(40,30,20,.2) 0 1px,transparent 1px 9px)}
+.hero-grain{position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay}
+.hero-light{position:absolute;inset:0;
+  background:linear-gradient(76deg,rgba(255,255,255,.32) 0%,transparent 34%,rgba(0,0,0,.4) 100%)}
+.hero-shadow{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.52),rgba(0,0,0,.06) 50%,transparent)}
+
+.hero-inner{position:relative;z-index:2;min-height:92vh;padding:150px var(--pad) 58px;display:flex;flex-direction:column;justify-content:flex-end}
+
+.hero-plate{background:rgba(7,21,23,.84);backdrop-filter:blur(8px);padding:36px 40px 38px;max-width:680px;border:1px solid rgba(255,255,255,.08)}
+.hero-plate h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.8vw,64px);line-height:1.06;letter-spacing:-.02em;margin-bottom:24px}
+.hero-principles{display:grid;gap:8px;margin-bottom:24px}
+.hero-principles div{display:grid;grid-template-columns:100px 1fr;gap:14px;font-size:13px;color:rgba(255,255,255,.68);letter-spacing:.02em}
+.hero-principles strong{color:rgba(255,255,255,.9);font-weight:400;letter-spacing:.04em}
+.hero-cta{display:inline-block;text-decoration:none;font-size:19px;color:#fff;border-bottom:1px solid var(--red);padding-bottom:4px}
+.hero-cta:hover{border-color:var(--red-bright)}
+
+.hero-tag{position:absolute;z-index:3;right:var(--pad);bottom:clamp(40px,8vh,68px);color:rgba(255,255,255,.62);text-align:right;font-size:12px;letter-spacing:.035em;line-height:1.7;max-width:340px}
+
+@media(max-width:900px){
+  .hero-inner{padding-top:130px}
+  .hero-plate{max-width:100%}
+  .hero-plate h1{font-size:clamp(28px,8vw,48px)}
+  .hero-tag{position:relative;right:auto;bottom:auto;text-align:left;margin-top:24px;padding:0 var(--pad) 32px}
+}
+
+/* ════════════════════════════════
+   3. PRACTICE
+   ════════════════════════════════ */
+.practice{background:var(--fibre);padding:clamp(90px,13vh,150px) var(--pad);display:grid;grid-template-columns:1.25fr .75fr;gap:9vw;align-items:start;border-bottom:1px solid var(--line)}
+.practice .num{color:var(--red);font-weight:400}
+.practice h2{font-family:var(--serif);font-size:clamp(38px,5vw,67px);font-weight:300;line-height:1.03;letter-spacing:-.025em;margin:12px 0 0;max-width:15ch}
+.practice .copy{padding-top:42px;max-width:48ch;color:var(--earth);font-size:19px}
+.practice .copy p{margin-bottom:16px}
+.practice .copy .note{margin-top:28px;color:var(--slate);font-size:12px;letter-spacing:.045em}
+
+@media(max-width:900px){.practice{grid-template-columns:1fr}.practice .copy{padding-top:0}}
+
+/* ════════════════════════════════
+   4. SELECTED RECORD
+   ════════════════════════════════ */
+.records{padding:clamp(82px,11vh,130px) var(--pad);background:var(--stone-dark)}
+.records-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.records h2{font-family:var(--serif);font-size:clamp(36px,4.7vw,62px);font-weight:300;line-height:1.06;margin:10px 0 0;letter-spacing:-.02em;color:var(--ink)}
+.records-head p{max-width:44ch;color:var(--earth);font-size:18px}
+.record{display:grid;grid-template-columns:50px 1.1fr 1fr 42px;gap:26px;align-items:center;padding:22px 0;border-top:1px solid rgba(26,26,24,.18)}
+.record:last-child{border-bottom:1px solid rgba(26,26,24,.18)}
+.thumb{height:116px;border-radius:4px;overflow:hidden;position:relative}
+.thumb.a{background:linear-gradient(150deg,#7d6b5b 0%,#c4b39c 38%,#3a332c 100%)}
+.thumb.b{background:linear-gradient(155deg,#c8c0b2 0%,#8a8e8c 52%,#3a3d3b 100%)}
+.thumb.c{background:linear-gradient(145deg,#38342e 0%,#8f8576 48%,#252220 100%)}
+.thumb::after{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(84deg,rgba(255,255,255,.08) 0 1px,transparent 1px 4px),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E")}
+.record-title{font-family:var(--serif);font-size:22px;margin-bottom:8px;color:var(--ink)}
+.record-meta{color:var(--slate);font-size:12px;letter-spacing:.045em}
+.arrow{font-size:24px;text-align:right;color:var(--earth)}
+
+@media(max-width:900px){
+  .records-head{grid-template-columns:1fr}
+  .record{grid-template-columns:34px 1fr}
+  .thumb{grid-column:2}
+  .record .info{grid-column:2}
+  .arrow{display:none}
+}
+
+/* ════════════════════════════════
+   5–7. PROJECT SLIDES
+   ════════════════════════════════ */
+.project-slides{background:var(--fibre)}
+.project-slide{min-height:88vh;display:grid;grid-template-columns:1.18fr .82fr;border-top:1px solid var(--line)}
+
+.project-visual{position:relative;min-height:620px;overflow:hidden}
+.project-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.06) 58%,transparent)}
+
+/* Slide 01: warm earth/timber — material-focused */
+.project-visual.a{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(176deg,#5c4f42 0 22px,#2a2521 23px 48px),
+  radial-gradient(ellipse at 52% 78%,rgba(200,158,102,.3),transparent 28%),
+  linear-gradient(145deg,#7d6b5b 0%,#4a4239 100%)}
+
+/* Slide 02: cool stone/grey — architectural partition */
+.project-visual.b{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(90deg,rgba(20,30,35,.1) 0 1px,transparent 1px 38px),
+  linear-gradient(145deg,#c8c0b2 0%,#9a9d9a 48%,#4a4d4f 100%)}
+
+/* Slide 03: dark earth/graphite */
+.project-visual.c{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 60% 42%,rgba(180,152,112,.14),transparent 23%),
+  linear-gradient(150deg,#2a2823 0%,#605a50 48%,#1a1a18 100%)}
+
+.project-visual .slide-cap{position:absolute;left:var(--pad);right:var(--pad);bottom:40px;z-index:2;color:#fff}
+.slide-cap .slide-no{font-size:13px;letter-spacing:.06em;margin-bottom:12px;opacity:.65}
+.slide-cap h3{font-family:var(--serif);font-size:clamp(34px,4.2vw,60px);font-weight:300;line-height:1.02;letter-spacing:-.02em;margin:0 0 10px;max-width:14ch}
+.slide-cap p{margin:0;color:rgba(255,255,255,.72);font-size:16px;letter-spacing:.02em}
+
+/* Detail panels — each slide gets a different stone tone */
+.project-detail{padding:clamp(70px,8vw,120px) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.project-detail.det-a{background:var(--stone-light)}
+.project-detail.det-b{background:var(--fibre-dark)}
+.project-detail.det-c{background:var(--stone)}
+.project-detail .kicker{font-size:12px;color:var(--slate);letter-spacing:.055em}
+.project-detail h4{font-family:var(--serif);font-size:clamp(38px,4.5vw,66px);font-weight:300;line-height:1.03;letter-spacing:-.025em;margin:16px 0 26px;max-width:10ch;color:var(--ink)}
+.project-detail .desc{max-width:38ch;color:var(--earth);font-size:18px}
+.project-data{margin-top:56px;border-top:1px solid var(--line)}
+.project-data div{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.project-data span:first-child{color:var(--slate)}
+.project-detail .view{display:inline-block;margin-top:34px;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:4px;font-size:18px;color:var(--ink)}
+.project-detail .view:hover{border-color:var(--red-bright)}
+
+@media(max-width:900px){
+  .project-slide{grid-template-columns:1fr}
+  .project-visual{min-height:70vh}
+  .project-detail{min-height:520px}
+}
+
+/* ════════════════════════════════
+   8. MATERIAL STUDY — STAR SECTION
+   ════════════════════════════════ */
+.material{display:grid;grid-template-columns:1.18fr .82fr;min-height:100vh;background:var(--graphite-dark)}
+
+/* left: monumental material texture */
+.material-img{position:relative;min-height:700px;overflow:hidden}
+.material-img .mat-base{position:absolute;inset:0;
+  background:linear-gradient(103deg,#8f7f6b 0%,#c3b39c 28%,#9c8b76 52%,#6f6153 78%,#4a4239 100%)}
+.material-img .mat-fibre{position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(84deg,rgba(255,255,255,.16) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(84deg,rgba(40,30,20,.22) 0 1px,transparent 1px 9px)}
+.material-img .mat-grain{position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay}
+.material-img .mat-light{position:absolute;inset:0;
+  background:linear-gradient(76deg,rgba(255,255,255,.34) 0%,transparent 34%,rgba(0,0,0,.42) 100%)}
+.material-img .mat-shadow{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.48),transparent 44%)}
+
+.material-caption{position:absolute;left:var(--pad);bottom:42px;z-index:2;color:#fff;max-width:460px}
+.material-caption .name{font-family:var(--serif);font-size:23px;margin-bottom:8px;font-weight:300}
+.material-caption .detail{font-size:12px;letter-spacing:.045em;color:rgba(255,255,255,.68);line-height:1.7}
+
+/* right: copy + specs + build-up */
+.material-copy{padding:clamp(64px,9vw,130px) var(--pad);align-self:center;color:#fff}
+.material-copy .eyebrow{color:rgba(255,255,255,.5)}
+.material-copy .num{color:var(--red-bright);font-weight:400}
+.material-copy h2{font-family:var(--serif);font-size:clamp(36px,4.4vw,60px);font-weight:300;line-height:1.04;margin:12px 0 28px;letter-spacing:-.025em;color:rgba(255,255,255,.94)}
+.material-copy>p{max-width:45ch;color:rgba(255,255,255,.66);font-size:18px}
+
+.specs{margin-top:42px;border-top:1px solid rgba(255,255,255,.2)}
+.specs div{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;letter-spacing:.045em}
+.specs span:first-child{color:rgba(255,255,255,.48)}
+.specs span:last-child{color:rgba(255,255,255,.82)}
+
+/* build-up stack */
+.buildup-label{margin-top:48px;font-size:12px;letter-spacing:.055em;color:rgba(255,255,255,.5);margin-bottom:16px;font-weight:400}
+.stack{border-top:1px solid rgba(255,255,255,.22)}
+.stack .layer{display:grid;grid-template-columns:44px 1fr 80px;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.74)}
+.stack .swatch{height:14px;border:1px solid rgba(255,255,255,.4)}
+.stack .swatch.timber{background:repeating-linear-gradient(90deg,rgba(255,255,255,.65) 0 2px,transparent 2px 7px)}
+.stack .swatch.fibre{background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 1px,transparent 1px 4px)}
+.stack .swatch.void{background:none;border-style:dashed}
+.stack .swatch.board{background:rgba(255,255,255,.55)}
+.stack .swatch.slab{background:rgba(255,255,255,.82)}
+.stack .dim{text-align:right;color:var(--red-bright);font-weight:400}
+
+@media(max-width:900px){
+  .material{grid-template-columns:1fr}
+  .material-img{min-height:480px}
+  .material-copy{padding-top:70px;padding-bottom:80px}
+}
+
+/* ════════════════════════════════
+   9. VERIFICATION
+   ════════════════════════════════ */
+.proof{background:var(--navy);color:#fff;padding:clamp(90px,12vh,150px) var(--pad)}
+.proof-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:9vw;align-items:end}
+.proof .eyebrow{color:rgba(255,255,255,.5)}
+.proof h2{font-family:var(--serif);font-size:clamp(44px,5.5vw,76px);font-weight:300;line-height:.98;letter-spacing:-.03em;margin:12px 0 26px;max-width:11ch}
+.proof p{color:rgba(255,255,255,.66);max-width:43ch;font-size:18px}
+.metrics{border-top:1px solid rgba(255,255,255,.22)}
+.metric{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:22px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:baseline}
+.metric b{font-family:var(--serif);font-size:21px;font-weight:300}
+.metric span{color:rgba(255,255,255,.62);font-size:14px}
+.metric strong{font-family:var(--serif);font-size:12px;font-weight:400;text-align:right;letter-spacing:.04em;color:var(--red-bright)}
+
+@media(max-width:900px){
+  .proof-grid{grid-template-columns:1fr}
+  .metric{grid-template-columns:1fr 1fr}
+  .metric b{grid-column:1/3}
+  .metric strong{text-align:left}
+}
+
+/* ════════════════════════════════
+   10. APPOINTMENT / CONTACT
+   ════════════════════════════════ */
+.closing{padding:clamp(100px,14vh,180px) var(--pad);text-align:center;background:var(--dust)}
+.closing .eyebrow{margin-bottom:22px}
+.closing h2{font-family:var(--serif);font-size:clamp(46px,6.3vw,88px);font-weight:300;line-height:.97;letter-spacing:-.035em;margin:0 auto;max-width:14ch;color:var(--ink)}
+.closing p{max-width:48ch;margin:34px auto 0;color:var(--earth);font-size:19px}
+.closing .cta{display:inline-block;margin-top:30px;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:4px;font-family:var(--serif);font-size:19px;color:var(--ink)}
+.closing .cta:hover{border-color:var(--red-bright)}
+
+/* ════════════════════════════════
+   11. CROSS-DIRECTION NAVIGATION
+   ════════════════════════════════ */
+.dir-nav{background:var(--graphite);color:#fff;padding:clamp(60px,8vh,100px) var(--pad)}
+.dir-nav-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;gap:20px;flex-wrap:wrap}
+.dir-nav-bar a{text-decoration:none;font-size:16px;color:rgba(255,255,255,.76)}
+.dir-nav-bar a:hover{color:#fff}
+.dir-nav-bar .label{font-size:12px;letter-spacing:.055em;color:rgba(255,255,255,.4);font-weight:400}
+.dir-list{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.14)}
+.dir-list a{display:grid;grid-template-columns:60px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);text-decoration:none;font-size:17px;color:rgba(255,255,255,.6);align-items:baseline}
+.dir-list a:hover{color:rgba(255,255,255,.92)}
+.dir-list a .dir-no{font-size:12px;letter-spacing:.05em;color:rgba(255,255,255,.38)}
+.dir-list a.current{color:var(--red-bright)}
+.dir-list a.current .dir-no{color:var(--red-bright)}
+
+/* ════════════════════════════════
+   12. FOOTER
+   ════════════════════════════════ */
+footer{background:var(--stone);border-top:1px solid var(--line);padding:34px var(--pad) 48px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--slate);font-family:var(--serif);font-size:12px;letter-spacing:.035em}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════ 1. NAV ═══════ -->
+<nav>
+  <a class="brand" href="../index.html">Aware <span>Acoustics</span></a>
+  <div class="navlinks">
+    <a href="#practice">Practice</a>
+    <a href="#projects">Projects</a>
+    <a href="#material">Materials</a>
+    <div class="dir-wrap">
+      <a href="#directions">Directions</a>
+      <div class="dir-drop">
+        <a href="01a-bronze-night.html">01A — Bronze / Night</a>
+        <a href="01b-night-bronze.html">01B — Night / Bronze</a>
+        <a href="02-mineral-material.html" class="current">02 — Mineral / Material</a>
+        <a href="03-signal-red.html">03 — Signal Red</a>
+        <div class="compact-toggle">
+          <a href="01a-bronze-night.html">01A</a>
+          <a href="01b-night-bronze.html">01B</a>
+          <a href="02-mineral-material.html" class="current">02</a>
+          <a href="03-signal-red.html">03</a>
+        </div>
+      </div>
+    </div>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ═══════ 2. HERO ═══════ -->
+<section class="hero">
+  <div class="hero-fibre"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-light"></div>
+  <div class="hero-shadow"></div>
+
+  <div class="hero-inner">
+    <div class="hero-plate">
+      <h1>What a building does is decided by what it is made of.</h1>
+      <div class="hero-principles">
+        <div><strong>Density</strong><span>continuity and mass of the barrier</span></div>
+        <div><strong>Cavity</strong><span>air depth, decoupling, isolation</span></div>
+        <div><strong>Surface</strong><span>fibre, perforation, membrane, edge</span></div>
+      </div>
+      <a class="hero-cta" href="#material">See what we specify</a>
+    </div>
+  </div>
+
+  <div class="hero-tag">Mineral fibre batt, sheared edge<br>60 kg/m3 · raking light</div>
+</section>
+
+<!-- ═══════ 3. PRACTICE ═══════ -->
+<section class="practice" id="practice">
+  <div>
+    <div class="eyebrow"><span class="num">01</span> · Practice</div>
+    <h2>We work between architecture and performance.</h2>
+  </div>
+  <div class="copy">
+    <p>Not products. Not finishes. Not equipment selected afterwards.</p>
+    <p>We establish the acoustic, vibration, lighting and audiovisual conditions a space has to meet — then carry those conditions through drawings, coordination and site verification.</p>
+    <div class="note">Independent consultancy · Bengaluru · established 2011</div>
+  </div>
+</section>
+
+<!-- ═══════ 4. SELECTED RECORD ═══════ -->
+<section class="records" id="projects">
+  <div class="records-head">
+    <div>
+      <div class="eyebrow"><span class="num" style="color:var(--red)">02</span> · Selected record</div>
+      <h2>Places measured.<br>Conditions defined.</h2>
+    </div>
+    <p>Each project is presented as a field record: place, moment, scale and measured outcome. Technical evidence sits beside the architecture instead of replacing it.</p>
+  </div>
+  <div class="record">
+    <div class="mono">01</div>
+    <div class="thumb a"></div>
+    <div class="info"><div class="record-title">Auditorium, pre-handover measurement</div><div class="record-meta">1,200 seats · Bengaluru · NR 18 · RT 1.6 s</div></div>
+    <div class="arrow">&#8599;</div>
+  </div>
+  <div class="record">
+    <div class="mono">02</div>
+    <div class="thumb b"></div>
+    <div class="info"><div class="record-title">Office fit-out, acoustic design</div><div class="record-meta">Whitefield · 25,000 sq ft · NC 35 · STI 0.68</div></div>
+    <div class="arrow">&#8599;</div>
+  </div>
+  <div class="record">
+    <div class="mono">03</div>
+    <div class="thumb c"></div>
+    <div class="info"><div class="record-title">Recording studio, final tuning</div><div class="record-meta">Hyderabad · 160 m2 · NC 18 · RT 0.24 s</div></div>
+    <div class="arrow">&#8599;</div>
+  </div>
+</section>
+
+<!-- ═══════ 5–7. PROJECT SLIDES ═══════ -->
+<section class="project-slides">
+
+  <!-- Slide 01 — Auditorium -->
+  <article class="project-slide">
+    <div class="project-visual a">
+      <div class="slide-cap">
+        <div class="slide-no">01</div>
+        <h3>Auditorium, pre-handover measurement</h3>
+        <p>1,200 seats · Bengaluru · NR 18 · RT 1.6 s</p>
+      </div>
+    </div>
+    <div class="project-detail det-a">
+      <div>
+        <div class="kicker">Project record · performance verification</div>
+        <h4>Quiet is measured at the end.</h4>
+        <p class="desc">A final pre-handover reading after services, seating and interior finishes were complete. The room is presented as both architecture and measured condition.</p>
+        <div class="project-data">
+          <div><span>Location</span><span>Bengaluru</span></div>
+          <div><span>Capacity</span><span>1,200 seats</span></div>
+          <div><span>Ambient</span><span>NR 18</span></div>
+          <div><span>Reverberation</span><span>RT 1.6 s</span></div>
+        </div>
+      </div>
+      <a class="view" href="#">View project &#8599;</a>
+    </div>
+  </article>
+
+  <!-- Slide 02 — Office -->
+  <article class="project-slide">
+    <div class="project-visual b">
+      <div class="slide-cap">
+        <div class="slide-no">02</div>
+        <h3>Office fit-out, acoustic design</h3>
+        <p>Whitefield · 25,000 sq ft · NC 35 · STI 0.68</p>
+      </div>
+    </div>
+    <div class="project-detail det-b">
+      <div>
+        <div class="kicker">Project record · workplace acoustics</div>
+        <h4>Performance carried into the fit-out.</h4>
+        <p class="desc">Open work areas, meeting rooms and shared zones coordinated through ceiling build-ups, partitions, services and speech privacy targets.</p>
+        <div class="project-data">
+          <div><span>Location</span><span>Whitefield</span></div>
+          <div><span>Area</span><span>25,000 sq ft</span></div>
+          <div><span>Noise criterion</span><span>NC 35</span></div>
+          <div><span>Speech intelligibility</span><span>STI 0.68</span></div>
+        </div>
+      </div>
+      <a class="view" href="#">View project &#8599;</a>
+    </div>
+  </article>
+
+  <!-- Slide 03 — Recording Studio -->
+  <article class="project-slide">
+    <div class="project-visual c">
+      <div class="slide-cap">
+        <div class="slide-no">03</div>
+        <h3>Recording studio, final tuning</h3>
+        <p>Hyderabad · 160 m2 · NC 18 · RT 0.24 s</p>
+      </div>
+    </div>
+    <div class="project-detail det-c">
+      <div>
+        <div class="kicker">Project record · studio tuning</div>
+        <h4>The room becomes the instrument.</h4>
+        <p class="desc">Final tuning after construction, with measured background noise and decay used to verify the studio against the design intent.</p>
+        <div class="project-data">
+          <div><span>Location</span><span>Hyderabad</span></div>
+          <div><span>Area</span><span>160 m2</span></div>
+          <div><span>Background</span><span>NC 18</span></div>
+          <div><span>Reverberation</span><span>RT 0.24 s</span></div>
+        </div>
+      </div>
+      <a class="view" href="#">View project &#8599;</a>
+    </div>
+  </article>
+
+</section>
+
+<!-- ═══════ 8. MATERIAL STUDY — STAR ═══════ -->
+<section class="material" id="material">
+
+  <!-- left: monumental material texture -->
+  <div class="material-img">
+    <div class="mat-base"></div>
+    <div class="mat-fibre"></div>
+    <div class="mat-grain"></div>
+    <div class="mat-light"></div>
+    <div class="mat-shadow"></div>
+    <div class="material-caption">
+      <div class="name">Mineral fibre batt, sheared edge</div>
+      <div class="detail">100 mm · office fit-out, Whitefield<br>60 kg/m3 · concealed above raft</div>
+    </div>
+  </div>
+
+  <!-- right: copy, specs, build-up -->
+  <div class="material-copy">
+    <div class="eyebrow"><span class="num">03</span> · Material study</div>
+    <h2>What looks like a surface is usually a build-up.</h2>
+    <p>The material is only one part of the decision. Thickness, density, air depth, mounting and edge condition determine what it actually does.</p>
+
+    <div class="specs">
+      <div><span>Density</span><span>60 kg/m3</span></div>
+      <div><span>Thickness</span><span>100 mm</span></div>
+      <div><span>Mounting</span><span>Concealed above raft</span></div>
+      <div><span>Edge</span><span>Sheared</span></div>
+      <div><span>Context</span><span>Office fit-out, Whitefield</span></div>
+    </div>
+
+    <div class="buildup-label">Build-up</div>
+    <div class="stack">
+      <div class="layer">
+        <div class="swatch timber"></div>
+        <span>perforated timber, 12% open</span>
+        <span class="dim">18 mm</span>
+      </div>
+      <div class="layer">
+        <div class="swatch fibre"></div>
+        <span>mineral fibre, 60 kg/m3</span>
+        <span class="dim">50 mm</span>
+      </div>
+      <div class="layer">
+        <div class="swatch void"></div>
+        <span>plenum void, undamped</span>
+        <span class="dim">225 mm</span>
+      </div>
+      <div class="layer">
+        <div class="swatch board"></div>
+        <span>dense board, sealed perimeter</span>
+        <span class="dim">2 x 15 mm</span>
+      </div>
+      <div class="layer">
+        <div class="swatch slab"></div>
+        <span>structural slab</span>
+        <span class="dim">&mdash;</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════ 9. VERIFICATION ═══════ -->
+<section class="proof" id="directions">
+  <div class="proof-grid">
+    <div>
+      <div class="eyebrow" style="color:rgba(255,255,255,.5)">04 · Verification</div>
+      <h2>A room is designed twice.</h2>
+      <p>Once in drawings. Once in what it finally does. The site records keep both moments visible.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>Recital hall, Jayanagar</b><span>Target</span><strong>NR 25</strong></div>
+      <div class="metric"><b>Measured at handover</b><span>Result</span><strong>NR 22</strong></div>
+      <div class="metric"><b>Reverberation</b><span>Measured</span><strong>1.58 s</strong></div>
+      <div class="metric"><b>Audience capacity</b><span>As delivered</span><strong>1,200 seats</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 10. APPOINTMENT / CONTACT ═══════ -->
+<section class="closing" id="contact">
+  <div class="eyebrow">05 · Appointment</div>
+  <h2>The earlier we are in the drawing set, the quieter the correction.</h2>
+  <p>Send us a plan. A programme. A problem that has not happened yet.</p>
+  <a class="cta" href="#">Start a conversation &#8599;</a>
+</section>
+
+<!-- ═══════ 11. CROSS-DIRECTION NAVIGATION ═══════ -->
+<section class="dir-nav">
+  <div class="dir-nav-bar">
+    <a href="01b-night-bronze.html">&larr; Previous: 01B Night / Bronze</a>
+    <span class="label">Directions</span>
+    <a href="03-signal-red.html">Next: 03 Signal Red &rarr;</a>
+  </div>
+  <div class="dir-list">
+    <a href="01a-bronze-night.html"><span class="dir-no">01A</span><span>Bronze / Night</span></a>
+    <a href="01b-night-bronze.html"><span class="dir-no">01B</span><span>Night / Bronze</span></a>
+    <a href="02-mineral-material.html" class="current"><span class="dir-no">02</span><span>Mineral / Material</span></a>
+    <a href="03-signal-red.html"><span class="dir-no">03</span><span>Signal Red</span></a>
+  </div>
+</section>
+
+<!-- ═══════ 12. FOOTER ═══════ -->
+<footer>
+  <span>Aware Acoustics · Bengaluru, India</span>
+  <span>Direction 02 — Mineral / Material</span>
+</footer>
+
+</body>
+</html>
