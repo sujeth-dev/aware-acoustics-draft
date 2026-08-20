@@ -3,548 +3,475 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Aware Acoustics — Direction 01B · Night / Bronze</title>
+<title>Aware Acoustics — 01B Night / Bronze</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{
+  --bronze:#8a6d4a;
+  --bronze-light:#b89a72;
+  --bronze-dark:#5c4a32;
+  --charcoal:#2a2219;
+  --espresso:#1e1812;
   --navy:#0d1721;
+  --navy-deep:#080e16;
   --navy-mid:#152232;
-  --navy-light:#1a2b3d;
-  --charcoal:#181c20;
-  --brown-black:#16130f;
-  --dark-bronze:#2a2219;
-  --bronze:#b89a72;
-  --bronze-light:#c4a47a;
-  --bronze-dim:rgba(184,154,114,0.5);
-  --sand:#d2c9ba;
+  --navy-surface:#111a26;
   --sand-muted:#bfb7a8;
-  --ink-light:#c9bfad;
-  --slate:#6b7a8a;
+  --sand-light:#d2c9ba;
+  --warm-gold:#c4a47a;
+  --ink:#1a1610;
+  --slate-light:rgba(255,255,255,.52);
   --red:#A63A32;
   --red-dark:#8F302C;
   --red-bright:#BF463D;
   --pad:clamp(22px,5.5vw,88px);
   --serif:'Newsreader',Georgia,serif;
-  --line:rgba(184,154,114,0.12);
-  --line-light:rgba(184,154,114,0.22);
+  --line-dark:rgba(255,255,255,.1);
+  --line-warm:rgba(184,154,114,.18);
 }
 *{box-sizing:border-box;font-style:normal}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--navy);color:var(--ink-light);font-family:var(--serif);font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--navy);color:#fff;font-family:var(--serif);font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-em,i{font-style:normal}
-.wrap{padding:0 var(--pad)}
-.mono{font-family:var(--serif);font-size:12px;letter-spacing:.045em;font-weight:300}
-.eyebrow{font-family:var(--serif);font-size:12px;letter-spacing:.055em;font-weight:400}
 
-/* ─── NAV ─── */
+/* ── Nav ── */
 nav{position:absolute;z-index:100;top:0;left:0;right:0;padding:28px var(--pad);display:flex;justify-content:space-between;align-items:center;color:#fff}
-.nav-left{display:flex;align-items:center;gap:40px}
-.brand{font-family:var(--serif);font-size:23px;font-weight:400;letter-spacing:-.01em}
+.brand{font-family:var(--serif);font-size:23px;font-weight:400;letter-spacing:-.01em;text-decoration:none}
 .brand span{opacity:.62}
-.brand a{text-decoration:none}
-.navlinks{display:flex;gap:30px;font-family:var(--serif);font-size:16px}
-.navlinks a{text-decoration:none;opacity:.72;transition:opacity .2s}
-.navlinks a:hover{opacity:1}
-.navlinks .dir-trigger{cursor:pointer;position:relative}
-.navlinks .dir-trigger.active{opacity:1;color:var(--red-bright)}
-
-/* directions dropdown */
-.dir-dropdown{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);background:rgba(13,23,33,.94);backdrop-filter:blur(14px);border:1px solid rgba(184,154,114,0.18);padding:14px 20px;min-width:260px;display:none;flex-direction:column;gap:8px;z-index:200}
-.dir-dropdown.open{display:flex}
-.dir-dropdown a{display:block;font-size:14px;padding:6px 0;opacity:.68;text-decoration:none;white-space:nowrap;transition:opacity .2s}
-.dir-dropdown a:hover{opacity:1}
-.dir-dropdown a.current{color:var(--bronze-light);opacity:1}
-
-/* direction toggle strip */
-.dir-strip{display:flex;gap:6px;align-items:center;font-family:var(--serif);font-size:12px;letter-spacing:.04em}
-.dir-strip a{text-decoration:none;padding:4px 8px;opacity:.5;transition:opacity .2s,color .2s}
+.nav-right{display:flex;gap:28px;font-size:16px;align-items:center}
+.nav-right a{text-decoration:none;opacity:.78;transition:opacity .2s}
+.nav-right a:hover{opacity:1}
+.dir-dropdown{position:relative}
+.dir-toggle{cursor:pointer;opacity:.78;background:none;border:none;color:inherit;font:inherit;padding:0;transition:opacity .2s}
+.dir-toggle:hover{opacity:1}
+.dir-check{display:none}
+.dir-menu{position:absolute;top:calc(100% + 12px);right:0;min-width:280px;background:rgba(6,10,14,.94);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);padding:12px 0;opacity:0;pointer-events:none;transition:opacity .2s}
+.dir-check:checked ~ .dir-menu{opacity:1;pointer-events:auto}
+.dir-menu a{display:block;padding:8px 20px;text-decoration:none;font-size:14px;color:rgba(255,255,255,.62);transition:color .15s}
+.dir-menu a:hover{color:#fff;background:rgba(255,255,255,.04)}
+.dir-menu a.current{color:var(--red-bright)}
+.dir-strip{display:flex;gap:10px;font-size:13px;letter-spacing:.04em}
+.dir-strip a{opacity:.48;text-decoration:none;padding:3px 6px;transition:opacity .2s}
 .dir-strip a:hover{opacity:.85}
-.dir-strip a.current{opacity:1;color:var(--bronze-light);border-bottom:1px solid var(--bronze-dim)}
-.dir-strip .sep{opacity:.25}
+.dir-strip a.current{opacity:1;color:var(--red-bright)}
+@media(max-width:900px){.nav-right a.hide-m{display:none}.dir-strip{display:none}.dir-menu{right:-40px}}
 
-@media(max-width:900px){
-  .navlinks a:not(.dir-trigger){display:none}
-  .dir-strip{display:none}
-  nav{flex-wrap:wrap;gap:12px}
-}
-
-/* ─── HERO ─── */
-.hero{min-height:92vh;position:relative;overflow:hidden;color:#fff;
-  background:var(--navy)}
+/* ── Slide 01 · Hero ── */
+.hero{min-height:92vh;position:relative;background:var(--navy-deep);overflow:hidden;color:#fff;display:grid;grid-template-columns:1fr 1.1fr;align-items:end;padding:0 0 0 var(--pad)}
 .hero::before{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(13,23,33,.92) 0%,rgba(13,23,33,.5) 40%,rgba(13,23,33,.2) 70%,rgba(13,23,33,.45) 100%),
-  radial-gradient(ellipse at 68% 72%,rgba(184,154,114,.18),transparent 34%),
-  radial-gradient(ellipse at 30% 85%,rgba(184,154,114,.08),transparent 28%),
-  linear-gradient(155deg,#0a0e14 0%,#16130f 42%,#0d1721 100%)}
+  linear-gradient(90deg,rgba(8,14,22,.96) 0%,rgba(13,23,33,.7) 36%,rgba(13,23,33,.3) 58%,rgba(21,34,50,.45) 100%),
+  radial-gradient(ellipse at 68% 72%,rgba(184,154,114,.14),transparent 28%),
+  linear-gradient(155deg,var(--navy-deep) 0%,var(--navy) 32%,var(--navy-mid) 58%,#0a1828 100%)}
 .hero::after{content:"";position:absolute;inset:0;background:
   repeating-linear-gradient(97deg,rgba(184,154,114,.02) 0 1px,transparent 1px 68px),
-  linear-gradient(to top,rgba(0,0,0,.5),transparent 46%)}
-.hero-inner{position:relative;z-index:2;min-height:92vh;padding:150px var(--pad) 58px;display:grid;grid-template-columns:1.05fr 1.2fr;align-items:end;gap:6vw}
-.hero-copy{align-self:center;max-width:650px}
-.hero-copy .eyebrow{color:rgba(184,154,114,.56)}
-.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(54px,7.3vw,108px);line-height:.91;letter-spacing:-.038em;margin:0 0 28px;color:#e0d8ca}
-.hero h1 .accent{font-weight:300;color:var(--bronze-light)}
-.hero .lede{max-width:34ch;color:rgba(201,191,173,.68);font-size:17px}
-.cta{display:inline-block;margin-top:28px;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:4px;font-family:var(--serif);font-size:19px;color:var(--ink-light);transition:border-color .2s}
-.cta:hover{border-color:var(--red-bright)}
-.hero-stage{position:relative;min-height:480px;display:flex;align-items:flex-end;justify-content:flex-end}
-
-/* arch — dark with bronze glow from within */
-.arch{position:absolute;right:-2vw;bottom:0;width:min(720px,52vw);height:min(520px,57vh);border-radius:28px 28px 0 0;overflow:hidden;
-  background:
-    linear-gradient(to bottom,rgba(13,23,33,.45),rgba(0,0,0,.75)),
-    repeating-linear-gradient(176deg,#1a1714 0 22px,#0d0f12 23px 48px);
-  box-shadow:0 26px 80px rgba(0,0,0,.5)}
-.arch::before{content:"";position:absolute;left:12%;right:8%;bottom:9%;height:41%;
-  background:repeating-linear-gradient(to top,#0f0e0d 0 18px,#1e1a16 18px 20px);
-  transform:skewY(-6deg);opacity:.85}
-.arch::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 55% 75%,rgba(184,154,114,.2),transparent 36%),
-  radial-gradient(ellipse at 50% 60%,rgba(196,164,122,.1),transparent 45%)}
-.caption-card{position:relative;z-index:3;margin-right:3%;margin-bottom:2%;padding:18px 20px;
-  background:rgba(13,23,33,.78);backdrop-filter:blur(10px);border:1px solid rgba(184,154,114,.14);min-width:min(390px,85%)}
-.caption-card b{display:block;font-family:var(--serif);font-weight:300;font-size:20px;margin-bottom:6px;color:#e0d8ca}
-.caption-card span{display:block;color:rgba(184,154,114,.62)}
-
-@media(max-width:920px){
-  .hero-inner{grid-template-columns:1fr;padding-top:130px}
-  .hero-stage{min-height:360px}
-  .arch{width:92vw;height:390px;right:-16vw}
-  .caption-card{margin-right:0}
-  .hero h1{font-size:clamp(48px,14vw,84px)}
-}
-
-/* ─── PRACTICE (dark-bronze bg) ─── */
-.practice{padding:clamp(90px,13vh,150px) var(--pad);display:grid;grid-template-columns:1.25fr .75fr;gap:9vw;align-items:start;
-  background:var(--dark-bronze);border-bottom:1px solid var(--line)}
-.practice .sec-num{color:var(--red-bright)}
-.practice h2{font-family:var(--serif);font-size:clamp(38px,5vw,67px);font-weight:300;line-height:1.03;letter-spacing:-.025em;margin:12px 0 0;max-width:15ch;color:#e0d8ca}
-.practice h2 .accent{color:var(--bronze-light)}
-.practice .copy{padding-top:42px;max-width:48ch;color:rgba(201,191,173,.72);font-size:19px}
-.practice .copy .mono{color:var(--bronze-dim)}
-
-@media(max-width:760px){.practice{grid-template-columns:1fr}.practice .copy{padding-top:0}}
-
-/* ─── RECORDS (charcoal bg) ─── */
-.records{padding:clamp(82px,11vh,130px) var(--pad);background:var(--charcoal)}
-.records-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
-.records h2{font-family:var(--serif);font-size:clamp(36px,4.7vw,62px);font-weight:300;line-height:1.06;margin:10px 0 0;letter-spacing:-.02em;color:#e0d8ca}
-.records-head p{max-width:44ch;color:rgba(201,191,173,.56);font-size:18px}
-.records .eyebrow{color:var(--bronze-dim)}
-.record{display:grid;grid-template-columns:50px 1.1fr 1fr 42px;gap:26px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
-.record:last-child{border-bottom:1px solid var(--line)}
-.record .mono{color:var(--bronze)}
-.thumb{height:116px;border-radius:16px;overflow:hidden;position:relative}
-.thumb.a{background:linear-gradient(150deg,#1a1714 0%,#2a2219 38%,#0d1721 100%)}
-.thumb.b{background:linear-gradient(155deg,#152232 0%,#1a2b3d 52%,#16130f 100%)}
-.thumb.c{background:linear-gradient(145deg,#16130f 0%,#2a2219 48%,#0d1721 100%)}
-.thumb::after{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(90deg,rgba(184,154,114,.06) 0 1px,transparent 1px 26px),
-  radial-gradient(ellipse at 50% 70%,rgba(184,154,114,.1),transparent 50%)}
-.record-title{font-family:var(--serif);font-size:22px;margin-bottom:8px;color:#d5ccbe}
-.record-meta{color:var(--slate)}
-.arrow{font-size:24px;text-align:right;color:var(--bronze)}
-
-@media(max-width:840px){
-  .records-head{grid-template-columns:1fr}
-  .record{grid-template-columns:34px 1fr}
-  .thumb{grid-column:2}
-  .record .info{grid-column:2}
-  .arrow{display:none}
-}
-
-/* ─── PROJECT SLIDES ─── */
-.project-slides{background:var(--navy)}
-.project-slide{min-height:88vh;display:grid;grid-template-columns:1.18fr .82fr;border-top:1px solid var(--line)}
-
-.project-visual{position:relative;min-height:620px;overflow:hidden}
-.project-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.08) 58%,transparent)}
-
-/* slide 01 — bronze radial glow suggesting warm stage lighting */
-.project-visual.a{background:
-  radial-gradient(ellipse at 52% 78%,rgba(184,154,114,.2),transparent 32%),
-  radial-gradient(ellipse at 40% 60%,rgba(196,164,122,.08),transparent 40%),
-  repeating-linear-gradient(176deg,#1a1714 0 24px,#0e0f11 25px 51px),
-  linear-gradient(145deg,#16130f,#0d1721)}
-
-/* slide 02 — cool navy-charcoal with subtle architectural lines */
-.project-visual.b{background:
-  repeating-linear-gradient(90deg,rgba(21,34,50,.25) 0 1px,transparent 1px 38px),
-  linear-gradient(145deg,#152232 0%,#1a2b3d 48%,#181c20 100%)}
-
-/* slide 03 — brown-black with very subtle bronze glow */
-.project-visual.c{background:
-  radial-gradient(ellipse at 60% 42%,rgba(184,154,114,.09),transparent 28%),
-  linear-gradient(150deg,#16130f 0%,#2a2219 48%,#0d0f12 100%)}
-
-.project-visual .slide-cap{position:absolute;left:var(--pad);right:var(--pad);bottom:40px;z-index:2;color:#e0d8ca}
-.slide-cap .slide-no{font-size:13px;letter-spacing:.06em;margin-bottom:12px;color:var(--bronze-dim)}
-.slide-cap h3{font-family:var(--serif);font-size:clamp(34px,4.2vw,60px);font-weight:300;line-height:1.02;letter-spacing:-.02em;margin:0 0 10px;max-width:14ch}
-.slide-cap p{margin:0;color:rgba(184,154,114,.58);font-size:16px;letter-spacing:.02em}
-
-/* detail panels — varying dark backgrounds */
-.project-detail{padding:clamp(70px,8vw,120px) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
-.project-detail.detail-a{background:var(--navy-mid)}
-.project-detail.detail-b{background:var(--charcoal)}
-.project-detail.detail-c{background:var(--dark-bronze)}
-
-.project-detail .kicker{font-size:12px;color:var(--slate);letter-spacing:.055em}
-.project-detail h4{font-family:var(--serif);font-size:clamp(38px,4.5vw,66px);font-weight:300;line-height:1.03;letter-spacing:-.025em;margin:16px 0 26px;max-width:10ch;color:#e0d8ca}
-.project-detail .desc{max-width:38ch;color:rgba(201,191,173,.6);font-size:18px}
-.project-data{margin-top:56px;border-top:1px solid var(--line)}
-.project-data div{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.project-data span:first-child{color:var(--slate)}
-.project-data span:last-child{color:var(--bronze)}
-.project-detail .view{display:inline-block;margin-top:34px;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:4px;font-size:18px;color:var(--ink-light);transition:border-color .2s}
-.project-detail .view:hover{border-color:var(--red-bright)}
-
+  linear-gradient(to top,rgba(0,0,0,.5),transparent 44%)}
+.hero-copy{position:relative;z-index:2;padding:160px 0 60px;align-self:center}
+.hero-eyebrow{font-size:12px;color:rgba(255,255,255,.36);letter-spacing:.055em;font-weight:400;margin-bottom:20px}
+.hero h1{font-weight:300;font-size:clamp(48px,6.8vw,100px);line-height:.92;letter-spacing:-.035em;margin:0 0 24px}
+.hero h1 .accent{color:var(--warm-gold)}
+.hero .lede{max-width:34ch;color:rgba(255,255,255,.52);font-size:17px}
+.hero .cta{display:inline-block;margin-top:26px;text-decoration:none;color:#fff;border-bottom:1px solid var(--red);padding-bottom:4px;font-size:18px;transition:border-color .2s}
+.hero .cta:hover{border-color:var(--red-bright)}
+.hero-stage{position:relative;z-index:2;min-height:480px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 var(--pad) 60px 0}
+.arch{position:absolute;right:0;bottom:0;width:min(680px,50vw);height:min(500px,55vh);border-radius:32px 32px 0 0;overflow:hidden;background:
+  linear-gradient(to bottom,rgba(13,23,33,.2),rgba(0,0,0,.6)),
+  repeating-linear-gradient(176deg,var(--navy) 0 22px,var(--navy-deep) 23px 48px);box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.arch::before{content:"";position:absolute;left:10%;right:8%;bottom:8%;height:40%;background:
+  repeating-linear-gradient(to top,var(--navy-deep) 0 18px,rgba(21,34,50,.6) 18px 20px);transform:skewY(-6deg);opacity:.7}
+.arch::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 55% 72%,rgba(184,154,114,.12),transparent 30%)}
+.field-caption{position:relative;z-index:3;padding:16px 18px;background:rgba(6,10,14,.78);backdrop-filter:blur(10px);border:1px solid rgba(184,154,114,.12);min-width:min(380px,80%)}
+.field-caption b{display:block;font-weight:300;font-size:19px;margin-bottom:4px;color:var(--warm-gold)}
+.field-caption .meta{display:block;font-size:12px;letter-spacing:.04em;color:rgba(184,154,114,.52)}
 @media(max-width:900px){
-  .project-slide{grid-template-columns:1fr}
-  .project-visual{min-height:70vh}
-  .project-detail{min-height:520px}
+  .hero{grid-template-columns:1fr;padding:0 var(--pad)}
+  .hero-copy{padding-top:130px}
+  .hero-stage{min-height:340px;padding:0 0 40px}
+  .arch{width:90vw;height:360px;right:-10vw}
+  .hero h1{font-size:clamp(42px,12vw,80px)}
 }
 
-/* ─── MATERIAL STUDY (brown-black bg) ─── */
-.material{display:grid;grid-template-columns:1.18fr .82fr;min-height:88vh;background:var(--brown-black)}
-.material-img{position:relative;min-height:620px;
-  background:
-    linear-gradient(135deg,rgba(184,154,114,.08),transparent 38%),
-    repeating-linear-gradient(76deg,rgba(184,154,114,.04) 0 1px,transparent 1px 4px),
-    linear-gradient(127deg,#16130f 0%,#2a2219 37%,#0d1721 72%,#16130f 100%)}
-.material-img::after{content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse at 55% 48%,rgba(184,154,114,.14),transparent 32%),
-    linear-gradient(to top,rgba(0,0,0,.5),transparent 44%),
-    /* bronze raking light from upper left */
-    linear-gradient(125deg,rgba(184,154,114,.08) 0%,transparent 30%)}
+/* ── Slide 02 · Practice ── */
+.practice{padding:clamp(80px,12vh,140px) var(--pad);display:grid;grid-template-columns:1.2fr .8fr;gap:8vw;align-items:start;background:var(--navy-surface)}
+.eyebrow{font-size:12px;letter-spacing:.055em;color:rgba(255,255,255,.38);font-weight:400}
+.num{color:var(--red-bright)}
+.practice h2{font-size:clamp(36px,4.8vw,64px);font-weight:300;line-height:1.04;letter-spacing:-.025em;margin:12px 0 0;max-width:15ch}
+.practice h2 .accent{color:var(--warm-gold)}
+.practice .copy{padding-top:36px;max-width:46ch;color:rgba(255,255,255,.52);font-size:18px}
+.practice .copy p{margin:0 0 16px}
+.disciplines{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.disciplines span{font-size:13px;letter-spacing:.04em;color:rgba(255,255,255,.48);padding:5px 12px;border:1px solid var(--line-dark)}
+.practice .note{margin-top:24px;font-size:12px;letter-spacing:.045em;color:rgba(255,255,255,.36)}
+@media(max-width:900px){.practice{grid-template-columns:1fr}.practice .copy{padding-top:0}}
 
-/* SVG noise texture overlay */
-.material-img::before{content:"";position:absolute;inset:0;z-index:1;opacity:.35;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-  background-size:180px 180px}
-
-.material-caption{position:absolute;left:var(--pad);bottom:42px;z-index:2;color:#e0d8ca;max-width:460px}
-.material-caption .name{font-family:var(--serif);font-size:23px;margin-bottom:8px}
-.material-caption .mono{color:var(--bronze-dim)}
-.material-copy{padding:clamp(64px,9vw,130px) var(--pad);align-self:center}
-.material-copy .eyebrow{color:var(--bronze-dim)}
-.material-copy h2{font-family:var(--serif);font-size:clamp(40px,5vw,68px);font-weight:300;line-height:1.02;margin:12px 0 28px;letter-spacing:-.025em;color:#e0d8ca}
-.material-copy h2 .accent{color:var(--bronze-light)}
-.material-copy p{max-width:45ch;color:rgba(201,191,173,.6);font-size:18px}
-.specs{margin-top:42px;border-top:1px solid var(--line)}
-.specs div{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:11px 0;border-bottom:1px solid var(--line)}
-.specs span:first-child{color:var(--slate)}
-.specs span:last-child{color:var(--bronze)}
-
+/* ── Slide 03 · Projects ── */
+.projects{background:var(--navy);padding:clamp(80px,11vh,130px) var(--pad) 0}
+.projects-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.projects h2{font-size:clamp(34px,4.5vw,60px);font-weight:300;line-height:1.06;letter-spacing:-.02em;margin:10px 0 0}
+.projects-head p{max-width:42ch;color:rgba(255,255,255,.48);font-size:17px}
+.record{display:grid;grid-template-columns:48px 1fr 1fr 36px;gap:24px;align-items:center;padding:18px 0;border-top:1px solid var(--line-dark)}
+.record:last-of-type{border-bottom:1px solid var(--line-dark)}
+.r-num{font-size:12px;letter-spacing:.045em;color:rgba(255,255,255,.36)}
+.r-thumb{height:100px;border-radius:12px;overflow:hidden;position:relative}
+.r-thumb.a{background:linear-gradient(150deg,var(--navy-deep),var(--navy-mid) 40%,rgba(184,154,114,.15) 100%)}
+.r-thumb.b{background:linear-gradient(155deg,var(--navy),rgba(184,154,114,.1) 50%,var(--navy-deep))}
+.r-thumb.c{background:linear-gradient(145deg,var(--navy-deep),var(--navy-mid) 48%,rgba(92,74,50,.2))}
+.r-thumb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(184,154,114,.04) 0 1px,transparent 1px 24px)}
+.r-title{font-size:20px;margin-bottom:6px}
+.r-meta{font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.4)}
+.r-arrow{font-size:22px;text-align:right;color:rgba(255,255,255,.36)}
 @media(max-width:900px){
-  .material{grid-template-columns:1fr}
-  .material-img{min-height:480px}
-  .material-copy{padding-top:70px;padding-bottom:80px}
+  .projects-head{grid-template-columns:1fr}
+  .record{grid-template-columns:32px 1fr}
+  .r-thumb{grid-column:2}.r-info{grid-column:2}.r-arrow{display:none}
 }
 
-/* ─── VERIFICATION (navy-dark bg) ─── */
-.proof{background:var(--navy);color:#e0d8ca;padding:clamp(90px,12vh,150px) var(--pad)}
-.proof-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:9vw;align-items:end}
-.proof .eyebrow{color:var(--bronze-dim)}
-.proof h2{font-family:var(--serif);font-size:clamp(44px,5.5vw,76px);font-weight:300;line-height:.98;letter-spacing:-.03em;margin:12px 0 26px;max-width:11ch}
-.proof h2 .accent{color:var(--bronze-light)}
-.proof p{color:rgba(201,191,173,.56);max-width:43ch;font-size:18px}
-.metrics{border-top:1px solid rgba(184,154,114,.22)}
-.metric{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:22px;padding:18px 0;border-bottom:1px solid rgba(184,154,114,.12);align-items:baseline}
-.metric b{font-family:var(--serif);font-size:21px;font-weight:300;color:var(--bronze)}
-.metric span{color:rgba(201,191,173,.5)}
-.metric strong{font-family:var(--serif);font-size:12px;font-weight:400;text-align:right;color:var(--red-bright);letter-spacing:.03em}
+/* Editorial moments */
+.editorial{display:grid;grid-template-columns:1.15fr .85fr;min-height:78vh}
+.editorial.flip{direction:rtl}
+.editorial.flip > *{direction:ltr}
+.ed-visual{position:relative;min-height:560px;overflow:hidden}
+.ed-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.06) 55%,transparent)}
+.ed-visual.a{background:
+  radial-gradient(ellipse at 52% 76%,rgba(184,154,114,.14),transparent 26%),
+  repeating-linear-gradient(176deg,var(--navy) 0 24px,var(--navy-deep) 25px 51px),
+  linear-gradient(145deg,var(--navy-mid),var(--navy-deep))}
+.ed-visual.b{background:
+  linear-gradient(115deg,rgba(184,154,114,.08),transparent 30%),
+  repeating-linear-gradient(90deg,rgba(21,34,50,.3) 0 1px,transparent 1px 36px),
+  linear-gradient(145deg,var(--navy) 0%,var(--navy-mid) 48%,var(--navy-deep))}
+.ed-visual.c{background:
+  radial-gradient(ellipse at 58% 40%,rgba(184,154,114,.1),transparent 20%),
+  linear-gradient(150deg,var(--navy-deep),var(--navy) 48%,var(--navy-mid))}
+.v-caption{position:absolute;left:var(--pad);right:var(--pad);bottom:36px;z-index:2;color:#fff}
+.v-num{font-size:12px;letter-spacing:.055em;opacity:.5;margin-bottom:10px}
+.v-caption h3{font-size:clamp(30px,3.8vw,54px);font-weight:300;line-height:1.02;letter-spacing:-.02em;margin:0 0 8px;max-width:14ch;color:var(--warm-gold)}
+.v-sub{font-size:15px;color:rgba(184,154,114,.52);letter-spacing:.02em}
+.ed-detail{padding:clamp(60px,7vw,110px) var(--pad);display:flex;flex-direction:column;justify-content:space-between;background:var(--navy-surface)}
+.kicker{font-size:12px;color:rgba(255,255,255,.36);letter-spacing:.055em}
+.ed-detail h4{font-size:clamp(34px,4.2vw,60px);font-weight:300;line-height:1.04;letter-spacing:-.025em;margin:14px 0 22px;max-width:10ch}
+.ed-detail .desc{max-width:36ch;color:rgba(255,255,255,.48);font-size:17px}
+.ed-data{margin-top:48px;border-top:1px solid var(--line-dark)}
+.ed-data div{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:10px 0;border-bottom:1px solid var(--line-dark);font-size:13px;letter-spacing:.03em}
+.ed-data span:first-child{color:rgba(255,255,255,.36)}
+.ed-detail .view{display:inline-block;margin-top:28px;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:4px;font-size:17px;transition:border-color .2s}
+.ed-detail .view:hover{border-color:var(--red-bright)}
+@media(max-width:900px){
+  .editorial,.editorial.flip{grid-template-columns:1fr;direction:ltr}
+  .ed-visual{min-height:65vh}
+}
 
-@media(max-width:800px){
-  .proof-grid{grid-template-columns:1fr}
+/* ── Slide 04 · Material ── */
+.material{display:grid;grid-template-columns:1.15fr .85fr;min-height:86vh;background:var(--charcoal);color:#fff}
+.mat-img{position:relative;min-height:580px;overflow:hidden;background:
+  linear-gradient(135deg,rgba(184,154,114,.12),transparent 34%),
+  repeating-linear-gradient(76deg,rgba(13,23,33,.3) 0 1px,transparent 1px 4px),
+  linear-gradient(127deg,var(--navy-mid),var(--navy) 36%,var(--bronze-dark) 70%,var(--navy-deep))}
+.mat-img::before{content:"";position:absolute;inset:0;opacity:.28;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");background-size:200px}
+.mat-img::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse at 52% 46%,rgba(184,154,114,.14),transparent 26%),
+  linear-gradient(to top,rgba(8,14,22,.6),transparent 42%)}
+.mat-caption{position:absolute;left:var(--pad);bottom:38px;z-index:2;max-width:420px;color:#fff}
+.mat-caption .name{font-size:21px;margin-bottom:6px;color:var(--warm-gold)}
+.mat-caption .meta{display:block;font-size:12px;letter-spacing:.04em;color:rgba(184,154,114,.5)}
+.mat-copy{padding:clamp(56px,8vw,120px) var(--pad);align-self:center}
+.mat-copy .eyebrow{color:rgba(255,255,255,.36)}
+.mat-copy .num{color:var(--red-bright)}
+.mat-copy h2{font-size:clamp(36px,4.6vw,62px);font-weight:300;line-height:1.03;margin:12px 0 24px;letter-spacing:-.025em}
+.mat-copy h2 .accent{color:var(--warm-gold)}
+.mat-copy .desc{max-width:42ch;color:rgba(255,255,255,.48);font-size:17px}
+.specs{margin-top:36px;border-top:1px solid var(--line-dark)}
+.specs div{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:10px 0;border-bottom:1px solid var(--line-dark);font-size:13px;letter-spacing:.03em}
+.specs span:first-child{color:rgba(255,255,255,.36)}
+.capabilities{margin-top:36px}
+.cap-label{font-size:12px;letter-spacing:.055em;color:rgba(255,255,255,.36);margin-bottom:12px}
+.capabilities ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.capabilities li{font-size:14px;color:rgba(255,255,255,.62);padding:6px 0;border-bottom:1px solid var(--line-dark)}
+@media(max-width:900px){.material{grid-template-columns:1fr}.mat-img{min-height:440px}}
+
+/* ── Slide 05 · Verification ── */
+.verification{background:var(--espresso);color:#fff;padding:clamp(80px,12vh,140px) var(--pad)}
+.ver-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:start}
+.verification .eyebrow{color:rgba(255,255,255,.34)}
+.verification .num{color:var(--red-bright)}
+.verification h2{font-size:clamp(40px,5.2vw,72px);font-weight:300;line-height:.98;letter-spacing:-.03em;margin:12px 0 22px;max-width:11ch}
+.verification h2 .accent{color:var(--warm-gold)}
+.verification .sub{color:rgba(255,255,255,.48);max-width:40ch;font-size:17px;margin-bottom:28px}
+.independence{margin-top:36px;padding-top:20px;border-top:1px solid var(--line-warm);font-size:14px;color:rgba(255,255,255,.4);max-width:40ch;line-height:1.6}
+.metrics{border-top:1px solid var(--line-warm)}
+.metric{display:grid;grid-template-columns:1.4fr .7fr .9fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line-warm);align-items:baseline}
+.metric b{font-size:19px;font-weight:300}
+.metric span{font-size:13px;color:rgba(255,255,255,.4);letter-spacing:.03em}
+.metric strong{font-size:12px;font-weight:400;text-align:right;letter-spacing:.04em}
+.metric strong.measured{color:var(--red-bright)}
+@media(max-width:900px){
+  .ver-grid{grid-template-columns:1fr}
   .metric{grid-template-columns:1fr 1fr}
   .metric b{grid-column:1/3}
   .metric strong{text-align:left}
 }
 
-/* ─── APPOINTMENT / CONTACT — the ONE light section ─── */
-.closing{padding:clamp(100px,14vh,180px) var(--pad);text-align:center;background:var(--sand-muted);color:#16130f}
-.closing .eyebrow{margin-bottom:22px;color:var(--slate)}
-.closing h2{font-family:var(--serif);font-size:clamp(46px,6.3vw,88px);font-weight:300;line-height:.97;letter-spacing:-.035em;margin:0 auto;max-width:12ch;color:#16130f}
-.closing h2 .accent{color:var(--red-dark)}
-.closing p{max-width:48ch;margin:34px auto 0;color:#4d4538;font-size:19px}
-.closing .cta{color:#16130f;border-bottom-color:var(--red)}
-.closing .cta:hover{border-bottom-color:var(--red-bright)}
+/* ── Slide 06 · Appointment ── */
+.appointment{padding:clamp(90px,13vh,170px) var(--pad);text-align:center;background:var(--sand-muted);color:var(--ink)}
+.appointment .eyebrow{color:#6b5f50}
+.appointment .num{color:var(--red)}
+.appointment h2{font-size:clamp(40px,5.8vw,82px);font-weight:300;line-height:.98;letter-spacing:-.035em;margin:0 auto 28px;max-width:12ch;color:var(--ink)}
+.appointment h2 .accent{color:var(--bronze)}
+.appointment p{max-width:44ch;margin:0 auto;color:#6b5f50;font-size:18px}
+.appointment .cta{display:inline-block;margin-top:26px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:4px;font-size:18px;transition:border-color .2s}
+.appointment .cta:hover{border-color:var(--red-bright)}
 
-/* ─── CROSS-DIRECTION NAV ─── */
-.dir-nav{background:var(--navy);padding:clamp(60px,8vh,100px) var(--pad);border-top:1px solid var(--line)}
-.dir-nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto}
-.dir-nav-inner a{text-decoration:none;font-family:var(--serif);font-size:18px;color:var(--ink-light);opacity:.7;transition:opacity .2s}
-.dir-nav-inner a:hover{opacity:1}
-.dir-nav-inner .center-label{font-size:12px;letter-spacing:.055em;color:var(--slate);text-transform:uppercase}
-.dir-list{display:flex;flex-direction:column;gap:8px;margin-top:32px;max-width:420px;margin-left:auto;margin-right:auto}
-.dir-list a{display:block;text-decoration:none;font-size:14px;color:var(--ink-light);opacity:.5;padding:6px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
-.dir-list a:hover{opacity:.85}
-.dir-list a.current{opacity:1;color:var(--bronze-light);border-bottom-color:var(--bronze-dim)}
-
-@media(max-width:600px){
-  .dir-nav-inner{flex-direction:column;gap:24px;text-align:center}
-}
-
-/* ─── FOOTER ─── */
-footer{border-top:1px solid var(--line);padding:34px var(--pad) 48px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--slate);font-family:var(--serif);font-size:12px;letter-spacing:.035em;background:var(--brown-black)}
+/* ── Footer ── */
+footer{padding:20px var(--pad) 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:rgba(255,255,255,.36);font-size:12px;letter-spacing:.035em;background:var(--navy-deep);border-top:1px solid var(--line-dark)}
+.foot-dirs{display:flex;gap:10px}
+.foot-dirs a{text-decoration:none;color:rgba(255,255,255,.36);transition:color .15s}
+.foot-dirs a:hover{color:rgba(255,255,255,.72)}
+.foot-dirs a.current{color:var(--red-bright)}
 </style>
 </head>
 <body>
 
-<!-- ── NAV ── -->
 <nav>
-  <div class="nav-left">
-    <div class="brand"><a href="../index.html">Aware <span>Acoustics</span></a></div>
-    <div class="navlinks">
-      <a href="#practice">Practice</a>
-      <a href="#projects">Projects</a>
-      <a href="#material">Materials</a>
-      <a class="dir-trigger active" onclick="document.querySelector('.dir-dropdown').classList.toggle('open')">
-        Directions
-        <div class="dir-dropdown">
-          <a href="01a-bronze-night.html">01A — Bronze / Night</a>
-          <a href="01b-night-bronze.html" class="current">01B — Night / Bronze</a>
-          <a href="02-mineral-material.html">02 — Mineral / Material</a>
-          <a href="03-signal-red.html">03 — Signal / Red</a>
-        </div>
-      </a>
-      <a href="#contact">Contact</a>
+  <a class="brand" href="../index.html">Aware <span>Acoustics</span></a>
+  <div class="nav-right">
+    <a href="#practice" class="hide-m">Practice</a>
+    <a href="#projects" class="hide-m">Projects</a>
+    <a href="#material" class="hide-m">Materials</a>
+    <div class="dir-strip">
+      <a href="01a-bronze-night.html">01A</a>
+      <a href="01b-night-bronze.html" class="current">01B</a>
+      <a href="02-mineral-material.html">02</a>
+      <a href="03-signal-red.html">03</a>
     </div>
-  </div>
-  <div class="dir-strip">
-    <a href="01a-bronze-night.html">01A</a>
-    <span class="sep">/</span>
-    <a href="01b-night-bronze.html" class="current">01B</a>
-    <span class="sep">/</span>
-    <a href="02-mineral-material.html">02</a>
-    <span class="sep">/</span>
-    <a href="03-signal-red.html">03</a>
+    <label class="dir-dropdown">
+      <input type="checkbox" class="dir-check" />
+      <span class="dir-toggle" style="color:var(--red-bright)">Directions</span>
+      <div class="dir-menu">
+        <a href="../index.html">00 · Overview</a>
+        <a href="01a-bronze-night.html">01A · Bronze / Night</a>
+        <a href="01b-night-bronze.html" class="current">01B · Night / Bronze</a>
+        <a href="02-mineral-material.html">02 · Mineral / Material</a>
+        <a href="03-signal-red.html">03 · Signal Red</a>
+      </div>
+    </label>
   </div>
 </nav>
 
-<!-- ── HERO ── -->
+<!-- Slide 01 · Hero -->
 <section class="hero">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <div class="eyebrow">Acoustics · Noise &amp; vibration · Audiovisual · Lighting</div>
-      <h1>Every space has<br><span class="accent">conditions</span><br>you cannot see.</h1>
-      <p class="lede">We define them early. We hold them through design. We measure them when the building is complete.</p>
-      <a class="cta" href="#projects">Selected work &#8599;</a>
-    </div>
-    <div class="hero-stage">
-      <div class="arch"></div>
-      <div class="caption-card">
-        <b>Auditorium, pre-handover measurement</b>
-        <span class="mono">1,200 seats · Bengaluru</span>
-        <span class="mono">NR 18 · RT 1.6 s · 02:14</span>
-      </div>
+  <div class="hero-copy">
+    <div class="hero-eyebrow">Acoustics · Noise &amp; vibration · Audiovisual · Lighting</div>
+    <h1>Every space has<br><span class="accent">conditions</span><br>you cannot see.</h1>
+    <p class="lede">We define them early. We hold them through design. We measure them when the building is complete.</p>
+    <a class="cta" href="#projects">Selected work</a>
+  </div>
+  <div class="hero-stage">
+    <div class="arch"></div>
+    <div class="field-caption">
+      <b>Auditorium, pre-handover measurement</b>
+      <span class="meta">1,200 seats · Bengaluru</span>
+      <span class="meta">NR 18 · RT 1.6 s · 02:14</span>
     </div>
   </div>
 </section>
 
-<!-- ── PRACTICE ── -->
+<!-- Slide 02 · Practice -->
 <section class="practice" id="practice">
   <div>
-    <div class="eyebrow"><span class="sec-num">01</span> · Practice</div>
+    <div class="eyebrow"><span class="num">01</span> · Practice</div>
     <h2>We work between <span class="accent">architecture</span> and performance.</h2>
   </div>
   <div class="copy">
     <p>Not products. Not finishes. Not equipment selected afterwards.</p>
     <p>We establish the acoustic, vibration, lighting and audiovisual conditions a space has to meet — then carry those conditions through drawings, coordination and site verification.</p>
-    <div class="mono" style="margin-top:28px">Independent consultancy · Bengaluru · established 2011</div>
+    <div class="disciplines">
+      <span>Room acoustics</span>
+      <span>Noise &amp; vibration</span>
+      <span>Audiovisual</span>
+      <span>Lighting</span>
+    </div>
+    <div class="note">Independent consultancy · Bengaluru · established 2011</div>
   </div>
 </section>
 
-<!-- ── SELECTED RECORD ── -->
-<section class="records" id="projects">
-  <div class="records-head">
+<!-- Slide 03 · Projects -->
+<section class="projects" id="projects">
+  <div class="projects-head">
     <div>
-      <div class="eyebrow"><span style="color:var(--red-bright)">02</span> · Selected record</div>
+      <div class="eyebrow"><span class="num">02</span> · Selected record</div>
       <h2>Places measured.<br>Conditions defined.</h2>
     </div>
-    <p>Each project is presented as a field record: place, moment, scale and measured outcome. Technical evidence sits beside the architecture instead of replacing it.</p>
+    <p>Each project is a field record: place, moment, scale and measured outcome. Technical evidence sits beside the architecture.</p>
   </div>
   <div class="record">
-    <div class="mono">01</div>
-    <div class="thumb a"></div>
-    <div class="info"><div class="record-title">Auditorium, pre-handover measurement</div><div class="record-meta mono">1,200 seats · Bengaluru · NR 18 · RT 1.6 s</div></div>
-    <div class="arrow">&#8599;</div>
+    <span class="r-num">01</span>
+    <div class="r-thumb a"></div>
+    <div class="r-info">
+      <div class="r-title">Auditorium, pre-handover measurement</div>
+      <div class="r-meta">1,200 seats · Bengaluru · NR 18 · RT 1.6 s</div>
+    </div>
+    <span class="r-arrow">&#8599;</span>
   </div>
   <div class="record">
-    <div class="mono">02</div>
-    <div class="thumb b"></div>
-    <div class="info"><div class="record-title">Office fit-out, acoustic design</div><div class="record-meta mono">Whitefield · 25,000 sq ft · NC 35 · STI 0.68</div></div>
-    <div class="arrow">&#8599;</div>
+    <span class="r-num">02</span>
+    <div class="r-thumb b"></div>
+    <div class="r-info">
+      <div class="r-title">Office fit-out, acoustic design</div>
+      <div class="r-meta">Whitefield · 25,000 sq ft · NC 35 · STI 0.68</div>
+    </div>
+    <span class="r-arrow">&#8599;</span>
   </div>
   <div class="record">
-    <div class="mono">03</div>
-    <div class="thumb c"></div>
-    <div class="info"><div class="record-title">Recording studio, final tuning</div><div class="record-meta mono">Hyderabad · 160 m&#178; · NC 18 · RT 0.24 s</div></div>
-    <div class="arrow">&#8599;</div>
+    <span class="r-num">03</span>
+    <div class="r-thumb c"></div>
+    <div class="r-info">
+      <div class="r-title">Recording studio, final tuning</div>
+      <div class="r-meta">Hyderabad · 160 m² · NC 18 · RT 0.24 s</div>
+    </div>
+    <span class="r-arrow">&#8599;</span>
   </div>
 </section>
 
-<!-- ── PROJECT SLIDES ── -->
-<section class="project-slides">
+<article class="editorial">
+  <div class="ed-visual a">
+    <div class="v-caption">
+      <div class="v-num">01 / Auditorium</div>
+      <h3>Auditorium, pre-handover measurement</h3>
+      <span class="v-sub">1,200 seats · Bengaluru · NR 18 · RT 1.6 s</span>
+    </div>
+  </div>
+  <div class="ed-detail">
+    <div>
+      <div class="kicker">Project record · performance verification</div>
+      <h4>Quiet is measured at the end.</h4>
+      <p class="desc">A final pre-handover reading after services, seating and interior finishes were complete. The room is presented as both architecture and measured condition.</p>
+      <div class="ed-data">
+        <div><span>Location</span><span>Bengaluru</span></div>
+        <div><span>Capacity</span><span>1,200 seats</span></div>
+        <div><span>Ambient</span><span>NR 18</span></div>
+        <div><span>Reverberation</span><span>RT 1.6 s</span></div>
+      </div>
+    </div>
+    <a class="view" href="#">View project</a>
+  </div>
+</article>
 
-  <!-- Slide 01 — Auditorium -->
-  <article class="project-slide">
-    <div class="project-visual a">
-      <div class="slide-cap">
-        <div class="slide-no">01</div>
-        <h3>Auditorium, pre-handover measurement</h3>
-        <p>1,200 seats · Bengaluru · NR 18 · RT 1.6 s</p>
+<article class="editorial flip">
+  <div class="ed-visual b">
+    <div class="v-caption">
+      <div class="v-num">02 / Office</div>
+      <h3>Office fit-out, acoustic design</h3>
+      <span class="v-sub">Whitefield · 25,000 sq ft · NC 35</span>
+    </div>
+  </div>
+  <div class="ed-detail">
+    <div>
+      <div class="kicker">Project record · workplace acoustics</div>
+      <h4>Performance carried into the fit-out.</h4>
+      <p class="desc">Open work areas, meeting rooms and shared zones coordinated through ceiling build-ups, partitions, services and speech privacy targets.</p>
+      <div class="ed-data">
+        <div><span>Location</span><span>Whitefield</span></div>
+        <div><span>Area</span><span>25,000 sq ft</span></div>
+        <div><span>Noise criterion</span><span>NC 35</span></div>
+        <div><span>Speech intelligibility</span><span>STI 0.68</span></div>
       </div>
     </div>
-    <div class="project-detail detail-a">
-      <div>
-        <div class="kicker">Project record · performance verification</div>
-        <h4>Quiet is measured at the end.</h4>
-        <p class="desc">A final pre-handover reading after services, seating and interior finishes were complete. The room is presented as both architecture and measured condition.</p>
-        <div class="project-data">
-          <div><span>Location</span><span>Bengaluru</span></div>
-          <div><span>Capacity</span><span>1,200 seats</span></div>
-          <div><span>Ambient</span><span>NR 18</span></div>
-          <div><span>Reverberation</span><span>RT 1.6 s</span></div>
-        </div>
-      </div>
-      <a class="view" href="#">View project &#8599;</a>
-    </div>
-  </article>
+    <a class="view" href="#">View project</a>
+  </div>
+</article>
 
-  <!-- Slide 02 — Office -->
-  <article class="project-slide">
-    <div class="project-visual b">
-      <div class="slide-cap">
-        <div class="slide-no">02</div>
-        <h3>Office fit-out, acoustic design</h3>
-        <p>Whitefield · 25,000 sq ft · NC 35 · STI 0.68</p>
+<article class="editorial">
+  <div class="ed-visual c">
+    <div class="v-caption">
+      <div class="v-num">03 / Studio</div>
+      <h3>Recording studio, final tuning</h3>
+      <span class="v-sub">Hyderabad · 160 m² · NC 18 · RT 0.24 s</span>
+    </div>
+  </div>
+  <div class="ed-detail">
+    <div>
+      <div class="kicker">Project record · studio tuning</div>
+      <h4>The room becomes the instrument.</h4>
+      <p class="desc">Final tuning after construction, with measured background noise and decay used to verify the studio against the design intent.</p>
+      <div class="ed-data">
+        <div><span>Location</span><span>Hyderabad</span></div>
+        <div><span>Area</span><span>160 m²</span></div>
+        <div><span>Background</span><span>NC 18</span></div>
+        <div><span>Reverberation</span><span>RT 0.24 s</span></div>
       </div>
     </div>
-    <div class="project-detail detail-b">
-      <div>
-        <div class="kicker">Project record · workplace acoustics</div>
-        <h4>Performance carried into the fit-out.</h4>
-        <p class="desc">Open work areas, meeting rooms and shared zones coordinated through ceiling build-ups, partitions, services and speech privacy targets.</p>
-        <div class="project-data">
-          <div><span>Location</span><span>Whitefield</span></div>
-          <div><span>Area</span><span>25,000 sq ft</span></div>
-          <div><span>Noise criterion</span><span>NC 35</span></div>
-          <div><span>Speech intelligibility</span><span>STI 0.68</span></div>
-        </div>
-      </div>
-      <a class="view" href="#">View project &#8599;</a>
-    </div>
-  </article>
+    <a class="view" href="#">View project</a>
+  </div>
+</article>
 
-  <!-- Slide 03 — Recording Studio -->
-  <article class="project-slide">
-    <div class="project-visual c">
-      <div class="slide-cap">
-        <div class="slide-no">03</div>
-        <h3>Recording studio, final tuning</h3>
-        <p>Hyderabad · 160 m&#178; · NC 18 · RT 0.24 s</p>
-      </div>
-    </div>
-    <div class="project-detail detail-c">
-      <div>
-        <div class="kicker">Project record · studio tuning</div>
-        <h4>The room becomes the instrument.</h4>
-        <p class="desc">Final tuning after construction, with measured background noise and decay used to verify the studio against the design intent.</p>
-        <div class="project-data">
-          <div><span>Location</span><span>Hyderabad</span></div>
-          <div><span>Area</span><span>160 m&#178;</span></div>
-          <div><span>Background</span><span>NC 18</span></div>
-          <div><span>Reverberation</span><span>RT 0.24 s</span></div>
-        </div>
-      </div>
-      <a class="view" href="#">View project &#8599;</a>
-    </div>
-  </article>
-</section>
-
-<!-- ── MATERIAL STUDY ── -->
+<!-- Slide 04 · Material -->
 <section class="material" id="material">
-  <div class="material-img">
-    <div class="material-caption">
+  <div class="mat-img">
+    <div class="mat-caption">
       <div class="name">Mineral fibre batt, sheared edge</div>
-      <div class="mono">100 mm · office fit-out, Whitefield</div>
-      <div class="mono">60 kg/m&#179; · concealed above raft</div>
+      <span class="meta">100 mm · office fit-out, Whitefield</span>
+      <span class="meta">60 kg/m³ · concealed above raft</span>
     </div>
   </div>
-  <div class="material-copy">
-    <div class="eyebrow"><span style="color:var(--red-bright)">03</span> · Material study</div>
+  <div class="mat-copy">
+    <div class="eyebrow"><span class="num">03</span> · Material study</div>
     <h2>What looks like a surface is usually a <span class="accent">build-up.</span></h2>
-    <p>The material is only one part of the decision. Thickness, density, air depth, mounting and edge condition determine what it actually does.</p>
-    <div class="specs mono">
-      <div><span>Density</span><span>60 kg/m&#179;</span></div>
+    <p class="desc">The material is only one part of the decision. Thickness, density, air depth, mounting and edge condition determine what it actually does.</p>
+    <div class="specs">
+      <div><span>Density</span><span>60 kg/m³</span></div>
       <div><span>Thickness</span><span>100 mm</span></div>
       <div><span>Mounting</span><span>Concealed above raft</span></div>
       <div><span>Edge</span><span>Sheared</span></div>
-      <div><span>Context</span><span>Office fit-out, Whitefield</span></div>
+    </div>
+    <div class="capabilities">
+      <div class="cap-label">Capabilities</div>
+      <ul>
+        <li>Room acoustics</li>
+        <li>Noise &amp; vibration</li>
+        <li>Audiovisual</li>
+        <li>Lighting</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ── VERIFICATION ── -->
-<section class="proof">
-  <div class="proof-grid">
+<!-- Slide 05 · Verification -->
+<section class="verification">
+  <div class="ver-grid">
     <div>
-      <div class="eyebrow"><span style="color:var(--red-bright)">04</span> · Verification</div>
+      <div class="eyebrow"><span class="num">04</span> · Verification</div>
       <h2>A room is designed <span class="accent">twice.</span></h2>
-      <p>Once in drawings. Once in what it finally does. The site records keep both moments visible.</p>
+      <p class="sub">Once in drawings. Once in what it finally does. The site records keep both moments visible.</p>
+      <div class="independence">We are not a product company. We are not an installation company. We carry no inventory and hold no agency. When we verify a condition has been met, the measurement is independent.</div>
     </div>
     <div class="metrics">
       <div class="metric"><b>Recital hall, Jayanagar</b><span>Target</span><strong>NR 25</strong></div>
-      <div class="metric"><b>Measured at handover</b><span>Result</span><strong>NR 22</strong></div>
+      <div class="metric"><b>Measured at handover</b><span>Result</span><strong class="measured">NR 22</strong></div>
       <div class="metric"><b>Reverberation</b><span>Measured</span><strong>1.58 s</strong></div>
       <div class="metric"><b>Audience capacity</b><span>As delivered</span><strong>1,200 seats</strong></div>
     </div>
   </div>
 </section>
 
-<!-- ── APPOINTMENT / CONTACT ── -->
-<section class="closing" id="contact">
-  <div class="eyebrow">05 · Appointment</div>
+<!-- Slide 06 · Appointment -->
+<section class="appointment" id="contact">
+  <div class="eyebrow"><span class="num">05</span> · Appointment</div>
   <h2>The earlier we are in the drawing set, the <span class="accent">quieter</span> the correction.</h2>
   <p>Send us a plan. A programme. A problem that has not happened yet.</p>
-  <a class="cta" href="#">Start a conversation &#8599;</a>
+  <a class="cta" href="#">Start a conversation</a>
 </section>
 
-<!-- ── CROSS-DIRECTION NAV ── -->
-<section class="dir-nav">
-  <div class="dir-nav-inner">
-    <a href="01a-bronze-night.html">&#8592; 01A Bronze / Night</a>
-    <span class="center-label">Directions</span>
-    <a href="02-mineral-material.html">02 Mineral / Material &#8594;</a>
-  </div>
-  <div class="dir-list">
-    <a href="01a-bronze-night.html">01A — Bronze / Night</a>
-    <a href="01b-night-bronze.html" class="current">01B — Night / Bronze</a>
-    <a href="02-mineral-material.html">02 — Mineral / Material</a>
-    <a href="03-signal-red.html">03 — Signal / Red</a>
-  </div>
-</section>
-
-<!-- ── FOOTER ── -->
 <footer>
   <span>Aware Acoustics · Bengaluru, India</span>
-  <span>Direction 01B — Night / Bronze</span>
+  <span>01B · Night / Bronze</span>
+  <div class="foot-dirs">
+    <a href="01a-bronze-night.html">01A</a>
+    <a href="01b-night-bronze.html" class="current">01B</a>
+    <a href="02-mineral-material.html">02</a>
+    <a href="03-signal-red.html">03</a>
+  </div>
 </footer>
 
-<script>
-// Close dropdown when clicking outside
-document.addEventListener('click', function(e) {
-  var dropdown = document.querySelector('.dir-dropdown');
-  var trigger = document.querySelector('.dir-trigger');
-  if (dropdown && !trigger.contains(e.target)) {
-    dropdown.classList.remove('open');
-  }
-});
-</script>
 </body>
 </html>
